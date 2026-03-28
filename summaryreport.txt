@@ -1,0 +1,121 @@
+Summary Report
+
+Changes Made and Why
+
+Iteration 1 (v0.1 → v0.2): Basic Refactoring
+
+Extracted methods: Separated concerns like findItemIndex, updateTotal, calculateDiscount
+
+Improved naming: Changed cryptic variable names (i, p, q) to descriptive ones
+
+Created CartItem class: Separated item logic from cart logic (Single Responsibility Principle)
+
+Removed duplication: Eliminated repeated console.log patterns
+
+Why: To improve readability, maintainability, and follow SRP
+
+
+
+Iteration 2 (v0.2 → v0.3): Strategy Pattern
+
+Introduced DiscountStrategy interface: Created pluggable discount calculation
+
+Implemented multiple strategies: PercentageDiscount, TieredDiscount, FixedAmountDiscount
+
+Made discounts extensible: New discount types can be added without modifying cart
+
+Why: To follow Open/Closed Principle and make discount logic flexible and testable
+
+
+
+Iteration 3 (v0.3 → v0.4): Observer Pattern
+
+Added Subject/Observer base classes: For event-driven notifications
+
+Created EmailNotificationObserver: For email alerts
+
+Added ConsoleLogObserver: For debugging
+
+Integrated price drop tracking: Products notify observers when price decreases
+
+Why: To decouple notification logic from business logic and support multiple notification channels
+
+
+
+Iteration 4 (v0.4 → v0.5): Builder Pattern
+
+Created ProductBuilder: For flexible product creation with many optional attributes
+
+Enhanced Product class: Added category, tags, manufacturer, dimensions, etc.
+
+Improved ShoppingCart: Used Map for better performance, added quantity management
+
+Added validation: Builder ensures product has required fields before creation
+
+Why: To handle complex product creation without telescoping constructors and improve API usability
+
+Clean Code Principles Applied
+Single Responsibility Principle (SRP)
+
+Each class has one reason to change (Product, CartItem, Discount strategies, Observers)
+
+Open/Closed Principle (OCP)
+
+New discounts can be added without modifying ShoppingCart class
+
+New observers can be added without changing Product or Cart classes
+
+Liskov Substitution Principle (LSP)
+
+All discount strategies are interchangeable
+
+All observers can be substituted without breaking functionality
+
+Interface Segregation Principle (ISP)
+
+Small, focused interfaces (Observer, DiscountStrategy)
+
+Dependency Inversion Principle (DIP)
+
+Cart depends on abstractions (DiscountStrategy) not concrete implementations
+
+- How Patterns Improved Design -
+
+Strategy Pattern Benefits:
+
+Discount logic is now pluggable and testable in isolation
+
+Can switch discounts at runtime based on promotions
+
+Eliminated complex if-else chains
+
+Observer Pattern Benefits:
+
+Cart doesn't need to know about specific notification mechanisms
+
+New notification types (SMS, push notifications) can be added easily
+
+Products can notify multiple subscribers about price changes
+
+Builder Pattern Benefits:
+
+Product creation is readable and self-documenting
+
+Optional parameters are handled cleanly
+
+Validation is centralized in the builder
+
+Can create complex product hierarchies consistently
+
+
+
+Final Architecture Highlights
+Separation of Concerns: Cart manages items, Strategy handles discounts, Observer manages notifications
+
+Testability: Each component can be unit tested independently
+
+Extensibility: New features can be added with minimal changes to existing code
+
+Readability: Code is self-documenting with clear naming and structure
+
+Maintainability: Small, focused classes are easier to debug and modify
